@@ -1,0 +1,12 @@
+:root {
+  --primary-color: #10B981;
+  --secondary-color: #1A202C;
+  --background-color: #F7FAFC;
+  --text-color: #4A5568;
+}
+
+body {
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+  background: var(--background-color);
+}

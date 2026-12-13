@@ -1,0 +1,21 @@
+.header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  background: transparent; // Или любой цвет, например rgba(255,255,255,0.5)
+  margin-bottom: 2rem;
+}
+
+.title {
+  color: var(--primary-color, #10B981);
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: 1px; // Немного разрядим буквы для стиля
+  
+  // На мобильных устройствах сделаем шрифт чуть меньше
+  @media (max-width: 480px) {
+    font-size: 1.5rem;
+  }
+}

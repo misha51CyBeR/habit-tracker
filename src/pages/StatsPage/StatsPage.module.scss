@@ -1,0 +1,309 @@
+/* --- 1. Система переменных --- */
+$font-family: 'Roboto', sans-serif;
+$primary-color: #10B981;
+$primary-hover: #0d8b67;
+$secondary-color: #f0f4f8;
+$text-main: #2d3748;
+$text-muted: #718096;
+$card-bg: #ffffff;
+
+/* Тени */
+$shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+$shadow-md: 0 8px 16px rgba(0, 0, 0, 0.1);
+
+/* Скругления */
+$radius-md: 12px;
+$radius-lg: 20px;
+
+/* Отступы */
+$spacing-sm: 1rem;
+$spacing-md: 2rem;
+$spacing-lg: 3rem;
+
+/* --- 2. Основные стили --- */
+.statsPage {
+  padding: $spacing-md;
+  background: linear-gradient(135deg, $secondary-color 0%, #e2e8f0 100%);
+  min-height: 100vh;
+  font-family: $font-family;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.title {
+  /* Меняем шрифт на более строгий и современный */
+  font-family: 'Montserrat', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: #0f172a; /* Темно-синий, почти черный */
+  font-size: 3rem; /* Увеличили размер */
+  font-weight: 800; /* Сделали жирнее */
+  letter-spacing: -1px; /* Буквы чуть ближе друг к другу (тренд) */
+  margin-bottom: 1rem;
+  text-transform: uppercase; /* Все заглавные */
+  background: linear-gradient(90deg, #10B981, #3B82F6); /* Градиентный текст */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.description {
+  color: $text-muted;
+  font-size: 1.1rem;
+  margin-bottom: $spacing-lg;
+}
+
+/* --- 3. Сетка карточек --- */
+.statsContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: $spacing-md;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.statCard {
+  /* Меняем белый фон на градиент */
+  background: linear-gradient(145deg, #f0fdf4 0%, #dcfce7 100%);
+  padding: 2rem;
+  border-radius: 24px; /* Увеличили скругление */
+  box-shadow: 0 10px 30px rgba(16, 185, 129, 0.1); /* Зеленоватая тень */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border: 1px solid #bbf7d0;
+  transition: all 0.3s ease;
+
+  &:hover {
+    box-shadow: 0 15px 40px rgba(16, 185, 129, 0.2);
+    border-color: #86efac;
+  }
+
+  h3 { 
+    color: #065f46; /* Темно-зеленый заголовок */
+    font-size: 1.2rem; 
+    margin-bottom: 1rem; 
+  }
+  p { 
+    color: #047857; 
+    font-size: 0.9rem; 
+    margin-top: 1rem; 
+  }
+}
+
+.statValue {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: $text-main;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+
+.statLabel {
+  font-size: 1rem;
+  color: $text-muted;
+  font-weight: 400;
+}
+
+/* --- 4. Кнопка перехода (для страницы привычек) --- */
+.statsButton {
+  display: inline-block;
+  margin: 2rem auto;
+  padding: 0.8rem 2rem;
+  background: $primary-color;
+  color: #fdf9f9;
+  text-decoration: none;
+  border-radius: $radius-md;
+  font-weight: 600;
+  box-shadow: 0 4px 6px rgba(16, 185, 129, 0.2);
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: $primary-hover;
+    box-shadow: 0 6px 12px rgba(16, 185, 129, 0.4);
+    transform: translateY(-2px);
+  }
+}
+
+/* --- 5. Адаптивность (Медиа-запросы) --- */
+
+/* Планшеты (1024px) */
+@media (max-width: 1024px) {
+  .statsPage {
+    padding: 1.5rem;
+  }
+  .statsContainer {
+    gap: 1.5rem;
+  }
+}
+
+/* Небольшие планшеты (768px) */
+@media (max-width: 768px) {
+  .title {
+    font-size: 2rem;
+  }
+  .description {
+    font-size: 1rem;
+    margin-bottom: 2rem;
+  }
+  .statsContainer {
+    /* На планшетах карточки могут идти в 2 колонки */
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+  .statValue {
+    font-size: 2rem;
+  }
+}
+
+/* Телефоны (480px) */
+@media (max-width: 480px) {
+  .statsPage {
+    padding: 1rem;
+  }
+  .title {
+    font-size: 1.8rem;
+  }
+  .description {
+    font-size: 0.9rem;
+  }
+  .statsContainer {
+    grid-template-columns: 1fr; /* Карточки в один столбец */
+  }
+  .statCard {
+    padding: 1.5rem;
+  }
+  .statValue {
+    font-size: 1.8rem;
+  }
+  .statLabel {
+    font-size: 0.9rem;
+  }
+  .statsButton {
+    width: 100%;
+    padding: 0.75rem;
+    box-sizing: border-box;
+  }
+}
+
+/* Маленькие телефоны (320px) */
+@media (max-width: 320px) {
+  .title {
+    font-size: 1.5rem;
+  }
+  .statCard {
+    padding: 1rem;
+  }
+  .statValue {
+    font-size: 1.5rem;
+  }
+  .statsButton {
+    font-size: 0.85rem;
+  }
+}
+
+.statsContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 2rem;
+  max-width: 1000px;
+  margin: 0 auto 3rem;
+}
+
+.statCard {
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border: 1px solid #f1f5f9;
+  transition: box-shadow 0.3s ease;
+
+  &:hover {
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+  }
+
+  h3 { color: #1e293b; font-size: 1.2rem; margin-bottom: 1rem; }
+  p { color: #64748b; font-size: 0.9rem; margin-top: 1rem; }
+}
+
+.statIcon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+
+/* Кольцевой прогресс */
+.progressCircle {
+  position: relative;
+  width: 160px; /* Было 120px */
+  height: 160px; /* Было 120px */
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 1rem 0;
+}
+
+.progressFill {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  border-radius: 50%;
+  /* Внутренний круг, чтобы сделать кольцо */
+  mask: radial-gradient(transparent 55%, black 56%);
+  -webkit-mask: radial-gradient(transparent 55%, black 56%);
+}
+
+.progressText {
+  position: relative;
+  font-size: 2.5rem; /* Было 1.8rem */
+  font-weight: 800;
+  color: #059669; /* Сделали цвет потемнее для контраста */
+  text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+.bigNumber {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #1e293b;
+}
+
+.bestHabitName {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #6366f1;
+  margin-bottom: 0.5rem;
+}
+
+/* Блок призыва к действию */
+.ctaSection {
+  background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  color: white;
+  padding: 3rem 2rem;
+  border-radius: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+  
+  h2 { font-size: 2rem; margin-bottom: 1rem; }
+  p { margin-bottom: 2rem; opacity: 0.9; }
+}
+
+.ctaButton {
+  display: inline-block;
+  padding: 1rem 2.5rem;
+  background: #10B981;
+  color: white;
+  text-decoration: none;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Пружинистый переход */
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+
+  &:hover {
+    transform: scale(1.08) translateY(-3px); /* Увеличиваем и приподнимаем */
+    background: #059669;
+    box-shadow: 0 8px 25px rgba(16, 185, 129, 0.6);
+    letter-spacing: 1px; /* Буквы чуть разъезжаются */
+  }
+
+  &:active {
+    transform: scale(0.95); /* При клике кнопка "вдавливается" */
+  }
+}

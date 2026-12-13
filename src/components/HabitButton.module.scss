@@ -1,0 +1,10 @@
+.button {
+  /* ... */
+  transition: background 0.2s ease, box-shadow 0.2s ease; // Оставляем только плавную смену цвета
+
+  &:hover {
+    /* Убираем transform: translateY(...) если он тут был! */
+    background: #0d8b67;
+    box-shadow: 0 4px 8px rgba(16, 185, 129, 0.3);
+  }
+}

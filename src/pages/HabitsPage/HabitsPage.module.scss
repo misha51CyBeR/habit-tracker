@@ -1,0 +1,57 @@
+/* --- Переменные для уведомлений --- */
+:root {
+  --error-bg: #FEE2E2;
+  --error-text: #991B1B;
+  --error-border: #F87171;
+  --spinner-color: #10B981;
+}
+
+/* --- Стили загрузки --- */
+.loadingContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 50vh;
+  gap: 1.5rem;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid rgba(16, 185, 129, 0.2); /* Светлый фон */
+  border-top-color: var(--spinner-color); /* Яркая часть */
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.loadingText {
+  color: var(--text-muted, #718096);
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* --- Стили ошибки --- */
+.errorMessage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--error-bg);
+  color: var(--error-text);
+  border: 1px solid var(--error-border);
+  padding: 1rem;
+  border-radius: 8px;
+  max-width: 600px;
+  margin: 0 auto 1.5rem;
+  font-weight: 500;
+  box-shadow: 0 4px 6px rgba(248, 113, 113, 0.1);
+}
+
+.errorIcon {
+  font-size: 1.2rem;
+}
